@@ -107,6 +107,7 @@ jobs:
           retention-days: 1
 
   release:
+    if: github.repository == 'shiyi-work/sub2api-codexzh' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v'))
     permissions:
       contents: write
       packages: write
